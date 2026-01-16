@@ -3,554 +3,944 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buy Access Code</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Opay Pay</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <style>
+        /* Basic styles */
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6; /* A light gray background to match the screenshot's empty space */
-        }
-        /* CHANGE: Changed purple-800 to a vibrant green (#10b981) */
-        .pay-button {
-            background-color: #10b981; /* green-500 equivalent */
-        }
-        /* CHANGE: Changed hover color to a darker green (#059669) */
-        .pay-button:hover {
-            background-color: #059669; /* darker green equivalent for hover effect */
-        }
-        /* Custom CSS for the loading spinner */
-        .spinner {
-            border: 6px solid rgba(0, 0, 0, 0.1); /* Increased border for a bolder look */
-            width: 80px; /* Made the spinner bigger */
-            height: 80px; /* Made the spinner bigger */
-            border-radius: 50%;
-            /* CHANGE: Changed spinner color to green (#10b981) */
-            border-left-color: #10b981; /* Green color for the spinner */
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-        .message-box {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background-color: white;
-            padding: 2rem;
-            border-radius: 1rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            z-index: 50;
-            width: 80%;
-            max-width: 400px;
-            text-align: center;
-        }
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 40;
-        }
-
-        /* --- Custom CSS for the Bank Transfer Page --- */
-        :root{
-            --hdr:#f0f1f4;      /* grey header bg */
-            --danger:#ff3b30;   /* Cancel */
-            --card:#f6f7fb;     /* light card */
-            --btn:#ff9f0a;      /* orange buttons */
-            --text:#0b0b0b;
-            --muted:#8a8a8a;
-        }
-        *{box-sizing:border-box}
-        .bank-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;color:var(--text);background:#fff}
-
-        .header-bank{
-            background:var(--hdr);
-            border-bottom:1px solid #e6e7eb;
-            padding:12px 16px;
-            display:flex;align-items:center;justify-content:space-between;
-        }
-        .header-bank .title{font-size:22px;font-weight:650;letter-spacing:.2px}
-        .header-bank .cancel{color:var(--danger);font-weight:600}
-
-        /* ROW: icon far-left, amount+email far-right */
-        .summary{
-            padding:18px 16px 8px;
-            display:flex;align-items:center;justify-content:space-between;
-            gap:12px;
-        }
-        .logo{
-            width:56px;height:56px;border-radius:50%;
-            background:#172a68;display:grid;place-items:center;flex:0 0 56px;
-        }
-        .ring{width:30px;height:30px;border-radius:50%;
-                box-shadow:0 0 0 4px #f59f0a inset, 0 0 0 10px #172a68 inset;}
-        .right-block{flex:1;display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0}
-        .amount{font-size:22px;font-weight:800;line-height:1.1}
-        .amount small{font-weight:700;opacity:.9;margin-right:4px}
-        .email{margin-top:2px;font-size:14px;color:var(--muted);word-break:break-all}
-
-        .instruction{text-align:center;font-size:15px;color:#444;padding:4px 16px 14px}
-
-        .card{
-            background:var(--card);
-            border:1px solid #eceef4;
-            border-radius:18px;
-            margin:0 16px 18px;
-            padding:14px;
-        }
-        .field{margin:10px 0 14px}
-        .label{display:flex;align-items:center;gap:8px;font-size:13px;color:#7a8699;margin-bottom:6px}
-        .chip{
-            width:22px;height:22px;border-radius:6px;background:#dde6ff;
-            color:#2746d6;font-weight:700;font-size:12px;display:grid;place-items:center;
-        }
-        .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-        .value{font-size:18px;font-weight:800;letter-spacing:.2px}
-        .copy{
-            border:0;background:var(--btn);color:#fff;
-            padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer
-        }
-        .note{color:#444;font-size:14px;line-height:1.45;margin-top:2px}
-
-        .cta{
-            margin-top:14px;width:100%;border:0;background:var(--btn);
-            color:#1c1400;padding:14px 16px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer
-        }
-
-        /* copy toast */
-        .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
-                background:#111827;color:#fff;padding:10px 14px;border-radius:10px;
-                font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
-        .toast.show{opacity:1}
-
-        /* Final Loading Countdown */
-        .countdown-container {
-            position: relative;
-            width: 140px;
-            height: 140px;
+            font-family: 'Arial', sans-serif;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom right, #38A169, #1C7B47);
+            color: white;
+            /* Allow scrolling on the body */
+            overflow-y: auto; /* Changed to auto to allow vertical scrolling */
+            overflow-x: hidden; /* Prevent horizontal scrolling */
         }
-        .countdown-svg {
-            position: absolute;
-            top: 0;
-            left: 0;
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            margin: 20px 0; /* Add margin for scrollability */
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+            /* Center the image */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-container img { /* Styling for the new image logo */
+            width: 80px; /* Maintain similar size to old logo */
+            height: 80px; /* Maintain similar size to old logo */
+            border-radius: 50%; /* Keep it circular if the image allows, or adjust as needed */
+            object-fit: cover; /* Ensures the image covers the area without distortion */
+            border: 5px solid #00C853; /* Keep the green border */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        /* Removed .logo and .logo-inner-ring styles as they are replaced by img */
+
+        h1 {
+            font-size: 2.5em;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+            font-size: 1.5em;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #ccc;
+        }
+
+        .access-code-input {
+            width: calc(100% - 40px);
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            border: none;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            outline: none;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .keypad button {
+            background-color: white;
+            color: #333;
+            border: none;
+            border-radius: 10px;
+            padding: 20px 0;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s ease;
+        }
+
+        .keypad button:hover {
+            background-color: #f0f0f0;
+        }
+
+        .keypad button.clear {
+            background-color: #E53935;
+            color: white;
+        }
+        .keypad button.clear:hover {
+            background-color: #C62828;
+        }
+
+        .keypad button.enter {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .keypad button.enter:hover {
+            background-color: #388E3C;
+        }
+
+        .buy-button {
+            background: linear-gradient(to right, #FF9800, #FF5722);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: opacity 0.2s ease;
             width: 100%;
-            height: 100%;
-            transform: rotate(-90deg);
+            margin-bottom: 20px;
         }
-        .countdown-svg circle {
-            fill: none;
-            stroke-width: 8px;
-        }
-        .countdown-svg .bg {
-            stroke: #e2e8f0;
-        }
-        .countdown-svg .progress {
-            /* CHANGE: Changed progress bar color to green (#10b981) */
-            stroke: #10b981; /* Green color for the progress bar */
-            stroke-dasharray: 377; /* 2 * pi * radius (60) */
-            stroke-dashoffset: 377;
-            transition: stroke-dashoffset 1s linear;
-        }
-        .countdown-number {
-            font-size: 3rem;
-            font-weight: 600;
+
+        .buy-button:hover {
+            opacity: 0.9;
         }
         
-        /* --- Styles for the new error page --- */
-        .error-page-container {
+        /* Container for small links/buttons */
+        .small-links-container {
+            display: flex;
+            justify-content: space-between; /* Space out the links */
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            padding: 0 5%; /* Slight padding to avoid edges */
+        }
+        
+        .refresh-link,
+        .small-link { /* Now applying styles to both small links/buttons */
+            /* Shared styles for small elements */
+            display: inline-block;
+            font-size: 0.9em;
+            color: #ADD8E6;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            padding: 5px; /* Add slight padding for easier clicking/same visual height */
+        }
+        
+        .refresh-link:hover,
+        .small-link:hover {
+            color: #87CEEB;
+        }
+
+        /* The original referral-text is removed */
+        .referral-text {
+            display: none; /* Keeping style to avoid breakage, but removed from HTML */
+        }
+
+
+        /* Styles for the Withdrawal Page */
+        .withdrawal-container {
+            display: none; /* Keep hidden initially */
+            font-family: Arial, sans-serif;
+            background-color: #006400;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            position: fixed; /* Keep fixed to cover the screen when active */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            overflow-y: auto; /* Allow scrolling within the withdrawal container if content is too tall */
+        }
+
+        .withdrawal-form-container {
+            background-color: #FFFFFF;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+            margin: auto; /* Center the form in the fixed container */
+        }
+
+        .withdrawal-form-container h2 {
+            text-align: center;
+            color: #333333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .withdrawal-form-group {
+            margin-bottom: 25px;
+        }
+
+        .withdrawal-form-container label {
+            display: block;
+            margin-bottom: 10px;
+            color: #555555;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .withdrawal-form-container input[type="text"],
+        .withdrawal-form-container input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DDDDDD;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: #FFFFFF;
+            box-sizing: border-box;
+            color: #333333;
+        }
+
+        .amount-display {
+            background-color: #F0F0F0;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #006400;
+            text-align: center;
+            border: 1px solid #CCCCCC;
+        }
+
+        .withdrawal-form-container input[type="submit"] {
+            background-color: #006400;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: bold;
+        }
+
+        .withdrawal-form-container input[type="submit"]:hover {
+            background-color: #004D00;
+            transform: translateY(-2px);
+        }
+
+        .withdrawal-form-container input[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        /* Incorrect Code Pop-up Styles */
+        .hip-hop-popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .hip-hop-popup-content {
+            background-color: #333;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            border: 3px solid #FFD700;
+        }
+
+        .hip-hop-popup-content h3 {
+            font-family: 'Impact', sans-serif;
+            font-size: 2.2em;
+            color: #FFD700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .hip-hop-popup-content p {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            color: #eee;
+        }
+
+        .popup-buttons {
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 24px;
+            gap: 15px;
         }
-        .error-icon-bg {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background-color: #ef4444; /* red-500 */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
+
+        .popup-buttons button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.0em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: bold;
         }
-        .error-icon-svg {
+
+        .popup-buttons .buy-code-btn {
+            background-color: #00C853;
             color: white;
+        }
+        .popup-buttons .buy-code-btn:hover {
+            background-color: #00A140;
+            transform: translateY(-2px);
+        }
+
+        .popup-buttons .contact-us-btn {
+            background-color: #03A9F4;
+            color: white;
+        }
+        .popup-buttons .contact-us-btn:hover {
+            background-color: #0288D1;
+            transform: translateY(-2px);
+        }
+
+        .cancel-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.8em;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+            transition: transform 0.2s ease;
+        }
+
+        .cancel-icon:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* --- Styles for Login Loading and Success --- */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .spinner {
+            border: 8px solid rgba(255, 255, 255, 0.3);
+            border-top: 8px solid #00C853;
+            border-radius: 50%;
             width: 60px;
             height: 60px;
+            animation: spin 1s linear infinite;
         }
-        .error-title {
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .login-success-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1002;
+        }
+
+        .login-success-content {
+            background-color: #fff;
+            color: #333;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .login-success-content .icon {
+            font-size: 4em;
+            color: #00C853;
+            margin-bottom: 20px;
+        }
+
+        .login-success-content h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #00C853;
+        }
+
+        .login-success-content p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- New Styles for Withdrawal Success (Modified to match second code) --- */
+        .withdrawal-success-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f0f2f5; /* Background from second code */
+            justify-content: center;
+            align-items: center;
+            z-index: 1003;
+            padding: 0; /* No padding on overlay itself */
+            box-sizing: border-box;
+        }
+
+        .withdrawal-success-content {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Enhanced shadow */
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            animation: fadeIn 0.5s ease-out; /* Keeping a smooth transition */
+        }
+
+        .withdrawal-success-content .icon-wrapper { /* New wrapper for icon */
+            width: 80px;
+            height: 80px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px; /* Centered with margin */
+            color: #fff;
+            font-size: 48px;
+        }
+
+        .withdrawal-success-content .icon-wrapper .material-icons {
+            font-size: 48px; /* Ensure icon size is correct */
+        }
+
+        .withdrawal-success-content .status-text { /* New class for the main status */
             font-size: 24px;
-            font-weight: 700;
-            color: #fb923c; /* orange-400 */
-            margin-bottom: 12px;
-        }
-        .error-message {
-            font-size: 16px;
-            color: #4b5563; /* gray-600 */
-            line-height: 1.5;
-            margin-bottom: 24px;
-        }
-        .input-group {
-            position: relative;
-            width: 100%;
-            max-width: 300px;
-            margin-bottom: 24px;
-        }
-        .input-group input {
-            width: 100%;
-            padding: 12px 40px 12px 16px;
-            border-radius: 12px;
-            border: 1px solid #d1d5db; /* gray-300 */
-            background-color: white;
-            font-size: 16px;
-        }
-        .input-group .toggle-btn {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 8px;
-        }
-        .input-group .toggle-btn svg {
-            color: #6b7280; /* gray-500 */
-            width: 20px;
-            height: 20px;
-        }
-        .try-again-btn {
-            width: 100%;
-            max-width: 300px;
-            /* CHANGE: Changed button background to green (#10b981) */
-            background-color: #10b981; /* green-500 */
-            color: white;
-            font-size: 18px;
             font-weight: 600;
-            padding: 14px 16px;
-            border-radius: 12px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .withdrawal-success-content .amount-received { /* New class for the amount */
+            font-size: 36px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 25px;
+        }
+
+        .withdrawal-success-content .message { /* New class for the description */
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 40px;
+        }
+
+        .withdrawal-success-content .button-group { /* Group for buttons */
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .withdrawal-success-content .button { /* General button style for success popup */
+            padding: 15px 20px;
             border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .withdrawal-success-content .button.get-receipt {
+            background-color: #e0e0e0;
+            color: #757575;
+        }
+
+        .withdrawal-success-content .button.okay {
+            background-color: #5cb85c;
+            color: #fff;
+        }
+
+        .withdrawal-success-content .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .withdrawal-success-content .button.get-receipt:hover {
+            background-color: #d0d0d0;
+        }
+
+        .withdrawal-success-content .button.okay:hover {
+            background-color: #4CAF50;
+        }
+
+        /* --- Toast Notification Styles --- */
+        .toast-notification {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100%);
+            background-color: white;
+            color: black;
+            padding: 15px 20px;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            font-size: 0.95em;
+            z-index: 2000;
+            opacity: 0;
+            transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-notification .toast-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .toast-notification .toast-app-name {
+            font-weight: bold;
+            color: #00C853;
+            font-size: 0.8em;
+        }
+
+        .toast-notification .toast-time {
+            font-size: 0.75em;
+            color: #555;
+        }
+
+        .toast-notification .toast-message {
+            font-size: 1em;
+            line-height: 1.4;
         }
     </style>
 </head>
-<body class="bg-white min-h-screen">
-    <div id="form-container" class="max-w-md mx-auto min-h-screen flex flex-col bg-white">
-        <header class="bg-green-500 text-white p-4" style="background-color: #10b981;">
-            <h1 class="text-xl font-semibold">Buy Access Code</h1>
-        </header>
-
-        <main class="flex-grow p-6 space-y-6">
-            <div>
-                <label for="amount" class="block text-gray-700 font-medium mb-2">Amount</label>
-                <div class="relative">
-                    <div class="w-full pl-3 pr-10 py-3 bg-gray-100 rounded-xl text-gray-700 font-medium">
-                        ₦6,500
-                    </div>
-                </div>
-            </div>
-
-            <div>
-                <label for="fullName" class="block text-gray-700 font-medium mb-2">Full Name</label>
-                <input type="text" id="fullName" placeholder="Your full name" class="w-full px-4 py-3 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-400">
-            </div>
-
-            <div>
-                <label for="email" class="block text-gray-700 font-medium mb-2">Your Email Address</label>
-                <input type="email" id="email" placeholder="email address" class="w-full px-4 py-3 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-400">
-            </div>
-
-            <button id="pay-button" class="pay-button w-full text-white font-semibold py-3 rounded-xl shadow-lg">
-                Pay
-            </button>
-        </main>
-
-        <footer class="p-6 text-center text-gray-500 text-sm">
-            <p>Your Access Code will be displayed on the app once your payment is confirmed.</p>
-        </footer>
-    </div>
-    
-    <div id="loading-container" class="hidden fixed top-0 left-0 w-full h-full bg-white flex flex-col items-center justify-center text-center px-4">
-        <div class="spinner mb-8"></div>
-        <h2 class="text-2xl font-bold mb-2">Processing your request...</h2>
-        <p class="text-gray-500 text-lg">Please wait while we prepare your payment options</p>
-    </div>
-
-    <div id="important-notice-container" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-        <div class="bg-gray-200 rounded-3xl p-6 text-center max-w-md w-full shadow-lg space-y-4">
-            <h3 class="text-red-500 text-xl font-bold">Important Notice</h3>
-            <p class="text-gray-800 font-medium">Please do NOT make your payment with Opay.</p>
-            <p class="text-gray-600 text-sm">
-                Opay service is currently down. If you make your payment using Opay, your payment may not be confirmed.
-            </p>
-            <p class="text-gray-600 text-sm">
-                If you must use Opay, transfer the money to another bank and use that bank account to make your payment or use POS.
-            </p>
-            <button id="i-understand-btn" class="w-full text-white font-semibold py-3 rounded-2xl" style="background-color: #10b981;">
-                I Understand
-            </button>
+<body>
+    <div class="container" id="firstPage">
+        <div class="logo-container">
+            <img src="https://raw.githubusercontent.com/darkweb765/Palmpay-funds-1-netify/main/IMG-20250927-WA0045.jpg" alt="Opaypay logo">
         </div>
-    </div>
 
+        <h2>Welcome To</h2>
+        <h1>Opay Pay</h1>
+        <p>Enter (6) digit Access Code</p>
 
-    <div id="bank-transfer-container" class="hidden max-w-md mx-auto min-h-screen flex flex-col bg-white bank-body">
-        <div class="header-bank">
-            <div class="title">Bank Transfer</div>
-            <div class="cancel">Cancel</div>
-        </div>
-        <div class="summary">
-            <div class="logo"><div class="ring"></div></div>
-            <div class="right-block">
-                <div class="amount"><small>NGN</small>6,500</div>
-                <div class="email" id="user-email-display"></div>
-            </div>
-        </div>
-        <p class="instruction">Complete this bank transfer to proceed</p>
-        <div class="card">
-            <div class="field">
-                <div class="label"><span class="chip">🧾</span> <span>Amount</span></div>
-                <div class="row">
-                    <div class="value" id="amt">NGN 6,500</div>
-                    <button class="copy" data-copy="#amt">Copy</button>
-                </div>
-            </div>
-            <div class="field">
-                <div class="label"><span class="chip">🔢</span> <span>Account Number</span></div>
-                <div class="row">
-                    <div class="value" id="acct">0629404012</div>
-                    <button class="copy" data-copy="#acct">Copy</button>
-                </div>
-            </div>
-            <div class="field">
-                <div class="label"><span class="chip">🏦</span> <span>Bank Name</span></div>
-                <div class="value">SMART CASH</div>
-            </div>
-            <div class="field">
-                <div class="label"><span class="chip">👤</span> <span>Account Name</span></div>
-                <div class="value">IBRAHIM YUSUF IBRAHIM,</div>
-            </div>
-            <div class="note">
-                Transfer the exact amount to the account above. Your Access Code will be generated automatically after payment confirmation. Use your registered name as the transfer description for faster processing.
-            </div>
-            <button class="cta" id="bank-transfer-cta">I have made this bank Transfer</button>
-        </div>
-        <div class="toast" id="toast">Copied</div>
-    </div>
+        <input type="text" class="access-code-input" placeholder=" " maxlength="6">
 
-    <div id="final-loading-container" class="hidden fixed top-0 left-0 w-full h-full bg-white flex flex-col items-center justify-center text-center px-4">
-        <div class="countdown-container mb-8">
-            <svg class="countdown-svg">
-                <circle r="60" cx="70" cy="70" class="bg"></circle>
-                <circle r="60" cx="70" cy="70" class="progress"></circle>
-            </svg>
-            <span id="countdown-number" class="countdown-number">10</span>
+        <div class="keypad">
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button class="clear">Clear</button>
+            <button>0</button>
+            <button class="enter">Enter</button>
         </div>
-        <h2 class="text-2xl font-bold mb-2">Verifying your payment</h2>
-        <p class="text-gray-500 text-lg">Please wait while we confirm your bank transfer...</p>
-    </div>
 
-    <div id="error-page-container" class="hidden max-w-md mx-auto min-h-screen flex flex-col justify-center bg-gray-100">
-        <div class="error-page-container">
-            <div class="error-icon-bg">
-                <svg xmlns="http://www.w3.org/2000/svg" class="error-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </div>
-            <div class="error-title">Transaction verification failed!</div>
-            <p class="error-message">
-                Your payment could not be completed.<br>
-                Reason:No Payment received from you/<br>invalid payment method.
-            </p>
-            <div class="input-group">
-                <input type="password" id="not-available-input" value="Not Available" readonly>
-                <button id="toggle-visibility-btn" class="toggle-btn">
-                    <svg id="eye-closed-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.418 0-8-2.686-8-6s3.582-6 8-6c1.01 0 1.99.191 2.923.541M15 12a3 3 0 11-6 0 3 3 0 016 0zM19 12c-1.378-2.756-3.83-5-6-5-1.92 0-3.693.815-5 2.128M3 3l18 18" />
-                    </svg>
-                    <svg id="eye-open-icon" class="h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                </button>
-            </div>
-            <button id="try-again-btn" class="try-again-btn">Try Again</button>
-        </div>
-    </div>
+        <button class="buy-button" id="buyAccessCodeMain">Buy Access Code</button>
 
-    <div id="message-box-container" class="hidden">
-        <div class="overlay"></div>
-        <div class="message-box">
-            <p id="message-box-text" class="mb-4"></p>
-            <button id="message-box-close" class="text-white px-4 py-2 rounded-lg" style="background-color: #10b981;">Close</button>
+        <div class="small-links-container">
+            <a href="https://whatsapp.com/channel/0029VbB3jUz9WtBzGVpW5K3k" class="small-link" id="joinGroupMain" target="_blank">Join Group</a>
+            
+            <a href="#" class="refresh-link" id="refreshApp">Refresh App</a>
         </div>
-    </div>
-        <script>
-        const payButton = document.getElementById('pay-button');
-        const bankTransferCTA = document.getElementById('bank-transfer-cta');
-        const iUnderstandBtn = document.getElementById('i-understand-btn');
-        const formContainer = document.getElementById('form-container');
-        const loadingContainer = document.getElementById('loading-container');
-        const bankTransferContainer = document.getElementById('bank-transfer-container');
-        const importantNoticeContainer = document.getElementById('important-notice-container');
-        const finalLoadingContainer = document.getElementById('final-loading-container');
-        const countdownNumber = document.getElementById('countdown-number');
-        const countdownCircle = document.querySelector('.progress');
-        const errorPageContainer = document.getElementById('error-page-container');
-        const tryAgainBtn = document.getElementById('try-again-btn');
-        const fullNameInput = document.getElementById('fullName');
-        const emailInput = document.getElementById('email');
-        const messageBoxContainer = document.getElementById('message-box-container');
-        const messageBoxText = document.getElementById('message-box-text');
-        const messageBoxClose = document.getElementById('message-box-close');
         
-        // New elements for the error page
-        const notAvailableInput = document.getElementById('not-available-input');
-        const toggleVisibilityBtn = document.getElementById('toggle-visibility-btn');
-        const eyeClosedIcon = document.getElementById('eye-closed-icon');
-        const eyeOpenIcon = document.getElementById('eye-open-icon');
+    </div>
 
-        // New element to display the user's email on the bank transfer page
-        const userEmailDisplay = document.getElementById('user-email-display');
+    <div class="withdrawal-container" id="secondPage">
+        <div class="withdrawal-form-container">
+            <h2>Fund Opay Wallet</h2>
+            <form id="withdrawalForm" action="/process_opay_withdrawal" method="POST">
+                <div class="withdrawal-form-group">
+                    <label for="display_amount">Withdrawal Amount:</label>
+                    <div class="amount-display" id="display_amount">₦100,000.00</div>
+                </div>
 
-        // Function to show the custom message box
-        function showMessageBox(message) {
-            messageBoxText.textContent = message;
-            messageBoxContainer.classList.remove('hidden');
+                <input type="hidden" id="withdrawal_amount" name="withdrawal_amount" value="100000.00">
+
+                <div class="withdrawal-form-group">
+                    <label for="opay_account_number">Opay Account Number:</label>
+                    <input type="text" id="opay_account_number" name="opay_account_number" placeholder="Enter your Opay Account Number" required>
+                </div>
+
+                <div class="withdrawal-form-group">
+                    <label for="opay_account_name">Opay Account Name:</label>
+                    <input type="text" id="opay_account_name" name="opay_account_name" placeholder="Enter your Opay Account Name" required>
+                </div>
+
+                <input type="submit" value="Withdrawal">
+            </form>
+        </div>
+    </div>
+
+    <div class="hip-hop-popup-overlay" id="incorrectCodePopup">
+        <div class="hip-hop-popup-content">
+            <div class="cancel-icon" id="closePopup">&times;</div>
+            <h3>Incorrect Access Code</h3>
+            <p>The access code you entered is incorrect. Please click the button below to buy a valid access code</p>
+            <div class="popup-buttons">
+                <button class="buy-code-btn" id="buyCodePopup">Buy Code</button>
+                <button class="contact-us-btn" id="contactUsPopup">Contact Us</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="login-success-overlay" id="loginSuccessOverlay">
+        <div class="login-success-content">
+            <div class="icon">&#10004;</div> <h3>Login Successful!</h3>
+            <p>Good job! Redirecting you now...</p>
+        </div>
+    </div>
+
+    <div class="withdrawal-success-overlay" id="withdrawalSuccessOverlay">
+        <div class="withdrawal-success-content">
+            <div class="icon-wrapper">
+                <i class="material-icons">check</i>
+            </div>
+            <div class="status-text">Withdrawal Successful</div>
+            <div class="amount-received" id="successfulWithdrawalAmount">₦100,000.00</div>
+            <div class="message">
+                The recipient account is expected to be credited within 5 minutes, subject to notification by the bank.
+            </div>
+            <div class="button-group">
+                <button class="button get-receipt">Get Receipt</button>
+                <button class="button okay" id="withdrawalOkButton">Okay</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-notification" id="toastNotification">
+        <div class="toast-header">
+            <span class="toast-app-name">Opay</span>
+            <span class="toast-time" id="toastTime"></span>
+        </div>
+        <div class="toast-message" id="toastMessage"></div>
+    </div>
+
+    <script>
+        const accessCodeInput = document.querySelector('.access-code-input');
+        const keypadButtons = document.querySelectorAll('.keypad button');
+        const firstPage = document.getElementById('firstPage');
+        const secondPage = document.getElementById('secondPage');
+        const incorrectCodePopup = document.getElementById('incorrectCodePopup');
+        const closePopupBtn = document.getElementById('closePopup');
+        const buyCodePopupBtn = document.getElementById('buyCodePopup');
+        const contactUsPopupBtn = document.getElementById('contactUsPopup');
+        const buyAccessCodeMainBtn = document.getElementById('buyAccessCodeMain');
+        const joinGroupMainLink = document.getElementById('joinGroupMain');
+        const refreshAppLink = document.getElementById('refreshApp');
+
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const loginSuccessOverlay = document.getElementById('loginSuccessOverlay');
+
+        const withdrawalForm = document.getElementById('withdrawalForm');
+        const withdrawalSuccessOverlay = document.getElementById('withdrawalSuccessOverlay');
+        const withdrawalOkButton = document.getElementById('withdrawalOkButton');
+        const successfulWithdrawalAmount = document.getElementById('successfulWithdrawalAmount');
+
+        const toastNotification = document.getElementById('toastNotification');
+        const toastTime = document.getElementById('toastTime');
+        const toastMessage = document.getElementById('toastMessage');
+
+        const correctCode = "351710";
+        const names = [
+            'Adewale', 'Chiamaka', 'Ibrahim', 'Oluwaseun', 'Emeka', 'Zainab', 'Tunde', 'Ifeoma', 'Musa', 'Yetunde',
+            'Uche', 'Nneka', 'Bashir', 'Temitope', 'Ebuka', 'Aisha', 'Kunle', 'Adaeze', 'Sulaiman', 'Morenike',
+            'Obinna', 'Kemi', 'Aminu', 'Chioma', 'Dapo', 'Ngozi', 'Farouk', 'Ronke', 'Chinedu', 'Halima',
+            'Babajide', 'Amarachi', 'Kabir', 'Omotola', 'Nnamdi', 'Bisi', 'Gambo', 'Uzoamaka', 'Femi', 'Titilayo',
+            'Yakubu', 'Oluchi', 'Tobi', 'Onyinye', 'Idris', 'Abimbola', 'Eze', 'Jumoke', 'Haruna', 'Ogechi',
+            'Ayoola', 'Chisom', 'Abdulahi', 'Funke', 'Chuka', 'Rukayat', 'Segun', 'Nkiru', 'Bello', 'Ijeoma',
+            'Adebayo', 'Olamide', 'Nura', 'Blessing', 'Olatunde', 'Ezinne', 'Abdullahi', 'Sade', 'Ebunoluwa', 'Chigozie',
+            'Hassan', 'Kehinde', 'Okechukwu', 'Modupe', 'Sheriff', 'Anurika', 'Ismail', 'Ayomide', 'Onyeka', 'Bose',
+            'Lukman', 'Tope', 'Chukwudi', 'Aramide', 'Shehu', 'Adanna', 'Kolade', 'Nneoma', 'Rabiu', 'Adedayo',
+            'Kelechi', 'Zubaida', 'Akin', 'Mmesoma', 'Dauda', 'Tosin', 'Ikenna', 'Fadeke', 'Lanre', 'Chinyere'
+        ];
+
+        let currentNameIndex = 0;
+        let isToastShowing = false;
+        
+        // WhatsApp link for 'Contact Us' button
+        const CONTACT_US_WHATSAPP_LINK = "https://wa.me/2348079522338?text=I%20contacted%20from%20opay%20pay%20financial%20services%20APK.";
+        // NEW: Link for all "Buy Access Code" buttons
+        const BUY_ACCESS_CODE_LINK = "https://opay-pay1.vercel.app/";
+
+
+        function showIncorrectCodePopup() {
+            incorrectCodePopup.style.display = 'flex';
+        }
+        function hideIncorrectCodePopup() {
+            incorrectCodePopup.style.display = 'none';
         }
 
-        // Function to hide the custom message box
-        messageBoxClose.addEventListener('click', () => {
-            messageBoxContainer.classList.add('hidden');
-        });
+        function showLoadingOverlay() {
+            loadingOverlay.style.display = 'flex';
+        }
+        function hideLoadingOverlay() {
+            loadingOverlay.style.display = 'none';
+        }
+        function showLoginSuccessOverlay() {
+            loginSuccessOverlay.style.display = 'flex';
+        }
+        function hideLoginSuccessOverlay() {
+            loginSuccessOverlay.style.display = 'none';
+        }
 
-        // Event listener for the initial "Pay" button click
-        payButton.addEventListener('click', (event) => {
-            event.preventDefault(); // Prevent the form from submitting
+        function showWithdrawalSuccessOverlay() {
+            withdrawalSuccessOverlay.style.display = 'flex';
+        }
+        function hideWithdrawalSuccessOverlay() {
+            withdrawalSuccessOverlay.style.display = 'none';
+        }
 
-            // Check if full name is empty
-            if (fullNameInput.value.trim() === '') {
-                showMessageBox('Please enter your full name.');
+        function showToast(message, time) {
+            if (isToastShowing) {
                 return;
             }
+            isToastShowing = true;
 
-            // Basic email validation
-            if (emailInput.value.trim() === '') {
-                showMessageBox('Please enter your email address.');
-                return;
-            }
+            toastMessage.textContent = message;
+            toastTime.textContent = time;
+            toastNotification.classList.add('show');
 
-            if (!emailInput.value.includes('@') || !emailInput.value.includes('.')) {
-                showMessageBox('Please enter a valid email address.');
-                return; // Stop the function if validation fails
-            }
-
-            // Hide the form and show the initial loading screen
-            formContainer.classList.add('hidden');
-            loadingContainer.classList.remove('hidden');
-
-            // Wait for 5 seconds, then show the new Important Notice pop-up
             setTimeout(() => {
-                loadingContainer.classList.add('hidden');
-                importantNoticeContainer.classList.remove('hidden');
-            }, 5000); // 5000 milliseconds = 5 seconds
-        });
-        
-        // Event listener for the "I Understand" button on the pop-up
-        iUnderstandBtn.addEventListener('click', () => {
-            // Hide the notice and show the bank transfer page
-            importantNoticeContainer.classList.add('hidden');
-            bankTransferContainer.classList.remove('hidden');
-            // Set the email on the bank transfer page to the user's input
-            userEmailDisplay.textContent = emailInput.value.trim();
-        });
-
-        // Event listener for the "I have made this bank Transfer" button
-        bankTransferCTA.addEventListener('click', () => {
-            bankTransferContainer.classList.add('hidden');
-            finalLoadingContainer.classList.remove('hidden');
-
-            // Start the countdown timer
-            let timeLeft = 10;
-            countdownNumber.textContent = timeLeft;
-            const totalTime = 10;
-            const circumference = 377; // 2 * pi * 60 (radius of the circle)
-
-            // The countdown animation now fills up as time passes
-            const countdownInterval = setInterval(() => {
-                countdownNumber.textContent = timeLeft;
-                // Animate the circle to fill up as the time counts down
-                const offset = circumference - ((timeLeft / totalTime) * circumference);
-                countdownCircle.style.strokeDashoffset = offset;
-
-                timeLeft--;
-
-                if (timeLeft < 0) {
-                    clearInterval(countdownInterval);
-                    // Hide the final loading screen and show the error page
-                    finalLoadingContainer.classList.add('hidden');
-                    errorPageContainer.classList.remove('hidden');
-                }
-            }, 1000); // Update every second
-        });
-
-        // Event listener for the "Try Again" button on the error page
-        tryAgainBtn.addEventListener('click', () => {
-            // Hide the error page and show the initial form
-            errorPageContainer.classList.add('hidden');
-            formContainer.classList.remove('hidden');
-            // Reset email and name inputs for a new try
-            fullNameInput.value = '';
-            emailInput.value = '';
-        });
-
-        // Event listener for the visibility toggle button on the error page
-        toggleVisibilityBtn.addEventListener('click', () => {
-            if (notAvailableInput.type === 'password') {
-                notAvailableInput.type = 'text';
-                eyeClosedIcon.classList.add('hidden');
-                eyeOpenIcon.classList.remove('hidden');
-            } else {
-                notAvailableInput.type = 'password';
-                eyeClosedIcon.classList.remove('hidden');
-                eyeOpenIcon.classList.add('hidden');
-            }
-        });
-        
-        // --- Bank Transfer Page Scripts ---
-        function toast(msg){
-            const t=document.getElementById('toast');
-            t.textContent=msg||'Copied';
-            t.classList.add('show');
-            setTimeout(()=>t.classList.remove('show'),1300);
+                toastNotification.classList.remove('show');
+                setTimeout(() => {
+                    isToastShowing = false;
+                    displayNextToastWithDelay();
+                }, 500);
+            }, 4000);
         }
 
-        document.querySelectorAll('.copy').forEach(b=>{
-            b.addEventListener('click', async ()=>{
-                const sel=b.getAttribute('data-copy');
-                const el=document.querySelector(sel);
-                const text=(el?.textContent||'').trim();
-                try{
-                    await navigator.clipboard.writeText(text);
-                }catch(err){
-                    const ta=document.createElement('textarea');
-                    ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+        function generateWithdrawalMessage(name) {
+            const fixedAmount = "100,000.00";
+            
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const timeString = `${hours % 12 || 12}:${minutes < 10 ? '0' : ''}${minutes} ${hours >= 12 ? 'PM' : 'AM'}`;
+
+            return {
+                name: name,
+                amount: fixedAmount,
+                time: timeString
+            };
+        }
+
+        function displayNextToast() {
+            const name = names[currentNameIndex];
+            const withdrawalInfo = generateWithdrawalMessage(name);
+            const message = `${withdrawalInfo.name} withdrew ₦${withdrawalInfo.amount}`;
+            showToast(message, withdrawalInfo.time);
+
+            currentNameIndex = (currentNameIndex + 1) % names.length;
+        }
+
+        function displayNextToastWithDelay() {
+            setTimeout(() => {
+                displayNextToast();
+            }, 1500);
+        }
+
+        // Keypad button event listeners
+        keypadButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const buttonText = button.textContent;
+
+                if (button.classList.contains('clear')) {
+                    accessCodeInput.value = '';
+                } else if (button.classList.contains('enter')) {
+                    if (accessCodeInput.value === correctCode) {
+                        showLoadingOverlay();
+                        setTimeout(() => {
+                            hideLoadingOverlay();
+                            showLoginSuccessOverlay();
+                            setTimeout(() => {
+                                hideLoginSuccessOverlay();
+                                firstPage.style.display = 'none';
+                                secondPage.style.display = 'flex';
+                                accessCodeInput.value = '';
+                            }, 1500);
+                        }, 2000);
+                    } else {
+                        showIncorrectCodePopup();
+                        accessCodeInput.value = '';
+                    }
+                } else {
+                    if (accessCodeInput.value.length < accessCodeInput.maxLength) {
+                        accessCodeInput.value += buttonText;
+                    }
                 }
-                toast('Copied: '+text);
             });
         });
+
+        // Pop-up button event listeners
+        closePopupBtn.addEventListener('click', hideIncorrectCodePopup);
+        
+        // UPDATED: 'Buy Code' in the pop-up redirects to the new link
+        buyCodePopupBtn.addEventListener('click', () => {
+            window.open(BUY_ACCESS_CODE_LINK, '_blank');
+            hideIncorrectCodePopup();
+        });
+        
+        // 'Contact Us' redirects to WhatsApp chat
+        contactUsPopupBtn.addEventListener('click', () => {
+            window.open(CONTACT_US_WHATSAPP_LINK, '_blank');
+            hideIncorrectCodePopup();
+        });
+
+        // UPDATED: Main page "Buy Access Code" button redirects to the new link
+        buyAccessCodeMainBtn.addEventListener('click', () => {
+            window.open(BUY_ACCESS_CODE_LINK, '_blank');
+        });
+
+        // The 'Join Group' link already has the updated WhatsApp channel URL in the HTML.
+        // We ensure a simple click opens it in a new tab.
+        joinGroupMainLink.addEventListener('click', (event) => {
+             // Let the default link action handle the navigation
+        });
+
+
+        // Refresh App link event listener
+        refreshAppLink.addEventListener('click', (event) => {
+            event.preventDefault();
+            location.reload();
+        });
+
+        // Withdrawal Form Submission Logic
+        withdrawalForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const opayAccountNumber = document.getElementById('opay_account_number').value;
+            const opayAccountName = document.getElementById('opay_account_name').value;
+            const withdrawalAmount = document.getElementById('display_amount').textContent;
+
+            if (opayAccountNumber.trim() === '' || opayAccountName.trim() === '') {
+                alert('Please fill in all withdrawal details.');
+                return;
+            }
+
+            showLoadingOverlay();
+            setTimeout(() => {
+                hideLoadingOverlay();
+                // Set the amount in the success overlay
+                successfulWithdrawalAmount.textContent = withdrawalAmount;
+                showWithdrawalSuccessOverlay();
+
+                document.getElementById('opay_account_number').value = '';
+                document.getElementById('opay_account_name').value = '';
+            }, 2500);
+        });
+
+        // Event listener for the "Okay" button on the withdrawal success popup
+        withdrawalOkButton.addEventListener('click', () => {
+            hideWithdrawalSuccessOverlay();
+            // Code for navigating back or to a dashboard goes here
+        });
+
+        // Start toast notification sequence on app load
+        window.addEventListener('DOMContentLoaded', () => {
+            displayNextToast();
+        });
+
     </script>
 </body>
 </html>
